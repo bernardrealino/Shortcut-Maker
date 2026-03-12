@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortcut Maker – Stream Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Shortcut Maker</span>
+        </div>
+        <p class="sidebar-subtitle">Stream Setup Automation</p>
+      </div>
+
+      <div class="sidebar-section-label">WORKSPACES</div>
+      <nav class="workspace-nav" id="workspaceNav"></nav>
+
+      <div class="sidebar-bottom">
+        <button class="btn btn-ghost btn-full" id="addWorkspaceBtn">
+          <span>＋</span> New Workspace
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🚀</div>
+        <h2>No Workspace Selected</h2>
+        <p>Select a workspace from the left, or create a new one to get started.</p>
+        <button class="btn btn-primary" id="emptyAddBtn">＋ Create Workspace</button>
+      </div>
+
+      <div id="workspaceView" class="workspace-view hidden">
+        <!-- Workspace Header -->
+        <div class="workspace-header">
+          <div class="workspace-title-group">
+            <input type="text" id="workspaceName" class="workspace-name-input" placeholder="Workspace name..." />
+          </div>
+          <div class="workspace-actions">
+            <button class="btn btn-ghost btn-icon" id="deleteWorkspaceBtn" title="Delete Workspace">🗑️</button>
+            <button class="btn btn-primary btn-launch" id="launchBtn">
+              <span class="launch-icon">▶</span>
+              <span>Launch</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- App List -->
+        <div class="section-header">
+          <h3 class="section-title">Applications</h3>
+          <button class="btn btn-ghost btn-sm" id="addAppBtn">＋ Add App</button>
+        </div>
+
+        <div class="app-grid" id="appGrid"></div>
+
+        <div id="noApps" class="no-apps-hint hidden">
+          <p>No apps configured yet. Click <strong>+ Add App</strong> to begin.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- App Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="appModal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Application</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Display Name</label>
+          <input type="text" id="appName" placeholder="e.g. OBS Studio" class="input" />
+        </div>
+        <div class="form-group">
+          <label>Executable Path <span class="hint">(use %USERNAME% for user folder)</span></label>
+          <input type="text" id="appPath" placeholder="C:\Program Files\...\app.exe" class="input" />
+        </div>
+        <div class="form-group">
+          <label>Arguments <span class="hint">(optional)</span></label>
+          <input type="text" id="appArgs" placeholder="--flag value" class="input" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Monitor</label>
+            <select id="appMonitor" class="input">
+              <option value="1">Monitor 1</option>
+              <option value="2">Monitor 2</option>
+              <option value="3">Monitor 3</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Position</label>
+            <select id="appPosition" class="input">
+              <option value="full">Full Screen</option>
+              <option value="left">Left Half</option>
+              <option value="right">Right Half</option>
+              <option value="top">Top Half</option>
+              <option value="bottom">Bottom Half</option>
+              <option value="top-left">Top Left Quarter</option>
+              <option value="top-right">Top Right Quarter</option>
+              <option value="bottom-left">Bottom Left Quarter</option>
+              <option value="bottom-right">Bottom Right Quarter</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Startup Delay (ms) <span class="hint">— wait before moving window</span></label>
+          <input type="number" id="appDelay" placeholder="3000" class="input" value="3000" min="500" max="30000" step="500" />
+        </div>
+
+        <!-- Position Visual Preview -->
+        <div class="position-preview">
+          <div class="position-screen" id="positionScreen">
+            <div class="position-highlight" id="positionHighlight"></div>
+          </div>
+          <div class="position-preview-label" id="positionLabel">Full Screen</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="modalSaveBtn">Save Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Workspace Name Modal -->
+  <div class="modal-overlay hidden" id="wsModalOverlay">
+    <div class="modal modal-sm" id="wsModal">
+      <div class="modal-header">
+        <h3>New Workspace</h3>
+        <button class="modal-close" id="wsModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Workspace Name</label>
+          <input type="text" id="wsModalName" class="input" placeholder="e.g. Streaming Setup" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="wsModalCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="wsModalCreateBtn">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

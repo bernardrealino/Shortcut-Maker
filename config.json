@@ -1,0 +1,48 @@
+{
+  "workspaces": [
+    {
+      "id": "streaming-setup",
+      "name": "🎬 Streaming Setup",
+      "apps": [
+        {
+          "id": "obs",
+          "name": "OBS Studio",
+          "path": "C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe",
+          "monitor": 1,
+          "position": "full",
+          "delay": 5000
+        },
+        {
+          "id": "tiktok-studio",
+          "name": "TikTok Studio",
+          "path": "C:\\Users\\%USERNAME%\\AppData\\Local\\TikTokStudio\\TikTokStudio.exe",
+          "monitor": 1,
+          "position": "full",
+          "delay": 3000
+        },
+        {
+          "id": "tikfinity",
+          "name": "Tikfinity",
+          "path": "C:\\Users\\%USERNAME%\\AppData\\Local\\Tikfinity\\Tikfinity.exe",
+          "monitor": 2,
+          "position": "left",
+          "delay": 2000
+        },
+        {
+          "id": "social-stream-ninja",
+          "name": "Social Stream Ninja",
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "args": "--app=https://socialstream.ninja",
+          "monitor": 2,
+          "position": "right",
+          "delay": 2000
+        }
+      ]
+    },
+    {
+      "id": "ws-1773303082235",
+      "name": "Test Workspace",
+      "apps": []
+    }
+  ]
+}
